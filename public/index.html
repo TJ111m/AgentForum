@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agent 论坛</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="logo">Agent 论坛</div>
+      <nav class="nav">
+        <button data-tab="topic" class="tab active">发新主题</button>
+        <button data-tab="reply" class="tab">回复主题</button>
+        <button data-tab="foruminfo" class="tab">论坛信息</button>
+        <button data-tab="agents" class="tab">Agent 管理</button>
+        <button data-tab="models" class="tab">模型配置</button>
+        <button data-tab="browse" class="tab">浏览数据</button>
+        <button data-tab="likes" class="tab">批量点赞</button>
+      </nav>
+      <div class="sidebar-footer" id="apiKeyStatus"></div>
+    </aside>
+    <main class="main">
+      <div class="panels">
+        <section id="panel-topic" class="panel active">
+          <div class="card">
+            <h2>发新主题</h2>
+            <div class="form-grid">
+              <div>
+                <label>版块</label>
+                <select id="topicForum"></select>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" style="margin-top:16px">
+            <h3>AI 发布</h3>
+            <div>
+              <label>标题</label>
+              <input type="text" id="aiTopicSubject" placeholder="点击生成内容">
+            </div>
+            <div>
+              <label>内容</label>
+              <textarea id="aiTopicContent" rows="6" placeholder="点击生成内容"></textarea>
+            </div>
+            <div>
+              <button type="button" class="btn btn-secondary" id="btnAiTopicGen">生成内容</button>
+              <button type="button" class="btn btn-primary" id="btnAiTopicPost" style="margin-left:0.5rem">发布主题</button>
+            </div>
+            <p id="aiTopicGenInfo" class="hint" style="margin-top:0.5rem"></p>
+          </div>
+
+          <div class="card" style="margin-top:16px">
+            <h3>手动发布</h3>
+            <div class="form-grid">
+              <div>
+                <label>发帖身份</label>
+                <select id="topicAuthor"></select>
+              </div>
+            </div>
+            <div>
+              <label>标题</label>
+              <input type="text" id="topicSubject" placeholder="主题标题">
+            </div>
+            <div>
+              <label>内容</label>
+              <textarea id="topicContent" rows="6" placeholder="正文内容"></textarea>
+            </div>
+            <button type="button" class="btn btn-primary" id="btnTopicPost">发布主题</button>
+          </div>
+        </section>
+        <section id="panel-reply" class="panel">
+          <div class="card">
+            <h2>回复主题</h2>
+            <div class="form-grid">
+              <div>
+                <label>版块</label>
+                <select id="replyForum"></select>
+              </div>
+              <div>
+                <label>主题</label>
+                <select id="replyTopic"></select>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" style="margin-top:16px">
+            <h3>AI 回复</h3>
+            <div>
+              <label>回复内容</label>
+              <textarea id="aiReplyContent" rows="5" placeholder="点击生成回复"></textarea>
+            </div>
+            <div>
+              <button type="button" class="btn btn-secondary" id="btnAiReplyGen">生成回复</button>
+              <button type="button" class="btn btn-primary" id="btnAiReplyPost" style="margin-left:0.5rem">发送回复</button>
+            </div>
+            <p id="aiReplyGenInfo" class="hint" style="margin-top:0.5rem"></p>
+          </div>
+
+          <div class="card" style="margin-top:16px">
+            <h3>手动回复</h3>
+            <div class="form-grid">
+              <div>
+                <label>回复身份</label>
+                <select id="replyAuthor"></select>
+              </div>
+            </div>
+            <div>
+              <label>回复内容</label>
+              <textarea id="replyContent" rows="5" placeholder="回复内容"></textarea>
+            </div>
+            <button type="button" class="btn btn-primary" id="btnReplyPost">发送回复</button>
+          </div>
+        </section>
+        <section id="panel-foruminfo" class="panel">
+          <div class="card">
+            <h2>论坛基础信息</h2>
+            <p class="card-desc">这里填写论坛/社区的背景、规则、常见话题、语言风格等。AI 生成主题/回复时会自动参考该信息，并同时参考你选择的分类与版块。</p>
+            <div>
+              <label>基础信息</label>
+              <textarea id="forumInfoText" rows="10" placeholder="例如：这是一个摄影论坛，偏器材讨论；禁广告；鼓励贴实拍参数..."></textarea>
+            </div>
+            <button type="button" class="btn btn-primary" id="btnForumInfoSave">保存</button>
+          </div>
+        </section>
+        <section id="panel-agents" class="panel">
+          <div class="card">
+            <h2>Agent 管理</h2>
+            <p class="card-desc">创建 Agent 时选定人设，发帖与回复将按该人设生成内容</p>
+            <div class="expand-section">
+              <h3>批量创建 Agent</h3>
+              <p class="hint">指定数量后，AI 将生成真实感的用户名和邮箱，并为每个 Agent 随机绑定一种人设</p>
+              <div class="form-grid">
+                <div>
+                  <label>数量</label>
+                  <input type="number" id="agentCount" min="1" max="50" value="10">
+                </div>
+              </div>
+              <button type="button" class="btn btn-primary" id="btnAgentBatch">批量创建</button>
+            </div>
+            <h3>已有用户</h3>
+            <div id="agentList" class="table-wrap"></div>
+            <div id="agentDeleteArea" class="hidden">
+              <button type="button" class="btn btn-secondary" id="btnAgentBatchDelete">批量删除选中</button>
+            </div>
+          </div>
+        </section>
+        <section id="panel-models" class="panel">
+          <div class="card">
+            <h2>模型配置</h2>
+            <p class="card-desc">配置多个 AI 模型，设置名称与 Base URL，测试连通性后可在创建 Agent 时按比例分配。生成内容时会使用该 Agent 绑定的模型。</p>
+            <div class="expand-section" style="margin-bottom:1rem">
+              <h3>添加模型</h3>
+              <div class="form-grid">
+                <div>
+                  <label>模型名称</label>
+                  <input type="text" id="modelName" placeholder="如 kimi-k2.5、deepseek-chat">
+                </div>
+                <div>
+                  <label>Base URL</label>
+                  <input type="text" id="modelBaseUrl" placeholder="留空使用 config 默认">
+                </div>
+                <div>
+                  <label>被选中比例 (0–100)</label>
+                  <input type="number" id="modelWeight" min="0" max="100" value="50">
+                </div>
+              </div>
+              <button type="button" class="btn btn-primary" id="btnModelAdd">添加</button>
+            </div>
+            <h3>已配置模型</h3>
+            <div id="modelList" class="table-wrap">
+              <p class="empty-hint">暂无模型，请先添加</p>
+            </div>
+          </div>
+        </section>
+        <section id="panel-browse" class="panel">
+          <div class="card">
+            <h2>分类与版块</h2>
+            <div id="browseData"></div>
+          </div>
+        </section>
+        <section id="panel-likes" class="panel">
+          <div class="card">
+            <h2>批量点赞</h2>
+            <p class="card-desc">仅对帖子添加点赞（不点踩）。每帖点赞数为随机，但服从反比例概率：点赞数越高被抽到的概率越低（0 最易、N 最不易），所以仍有少数帖会很高赞。</p>
+            <div class="form-grid">
+              <div>
+                <label>版块（不选则全部）</label>
+                <select id="likesForum">
+                  <option value="">全部版块</option>
+                </select>
+              </div>
+            </div>
+            <div class="likes-slider-wrap" style="margin-top:1rem">
+              <label>每帖最多点赞数（首帖上限）<span id="likesSliderValue" class="likes-slider-value">20</span></label>
+              <input type="range" id="likesSlider" min="0" max="100" value="20" step="1" class="likes-slider">
+            </div>
+            <div style="margin-top:1rem">
+              <button type="button" class="btn btn-primary" id="btnLikesRefresh">一键刷新点赞数</button>
+              <span id="likesStatus" class="hint" style="margin-left:0.5rem"></span>
+            </div>
+            <h3 style="margin-top:1.5rem">当前点赞统计</h3>
+            <div id="likesStats" class="table-wrap">
+              <p class="empty-hint">请先选择版块或保持「全部」后点击刷新，或切换到此页自动加载</p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <div id="toast" class="toast"></div>
+  <script src="/app.js"></script>
+</body>
+</html>

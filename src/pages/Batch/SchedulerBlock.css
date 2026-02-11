@@ -1,0 +1,176 @@
+.scheduler-block {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  margin-bottom: 1rem;
+}
+
+.scheduler-block.scheduler-breathing {
+  animation: scheduler-breathe 3s ease-in-out infinite;
+}
+
+@keyframes scheduler-breathe {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(212, 119, 44, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 20px 4px rgba(212, 119, 44, 0.35);
+  }
+}
+
+.scheduler-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 18px;
+  cursor: pointer;
+  background: var(--bg-elevated);
+  transition: background 0.15s;
+  user-select: none;
+}
+
+.scheduler-header:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.scheduler-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.scheduler-badge {
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--border);
+  color: var(--text-muted);
+}
+
+.scheduler-breathing .scheduler-badge {
+  background: rgba(212, 119, 44, 0.3);
+  color: var(--accent);
+}
+
+.scheduler-chevron {
+  margin-left: auto;
+  font-size: 10px;
+  color: var(--text-muted);
+  transition: transform 0.2s;
+}
+
+.scheduler-chevron.expanded {
+  transform: rotate(180deg);
+}
+
+.scheduler-body {
+  padding: 18px;
+  border-top: 1px solid var(--border);
+}
+
+.scheduler-body .card-desc {
+  margin-bottom: 1rem;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.scheduler-ratio-wrap {
+  margin-top: 1rem;
+}
+
+.scheduler-ratio-wrap label {
+  display: block;
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.scheduler-ratio-value {
+  margin-left: 8px;
+  color: var(--text);
+}
+
+.scheduler-logs {
+  margin-top: 1.5rem;
+}
+
+.scheduler-logs h3 {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+
+.scheduler-logs-list {
+  max-height: 320px;
+  overflow-y: auto;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px;
+}
+
+.scheduler-log-item {
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  margin-bottom: 8px;
+  border-left: 3px solid var(--border);
+}
+
+.scheduler-log-item:last-child {
+  margin-bottom: 0;
+}
+
+.scheduler-log-item.scheduler-log-topic {
+  border-left-color: var(--accent);
+}
+
+.scheduler-log-item.scheduler-log-reply {
+  border-left-color: var(--success);
+}
+
+.scheduler-log-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 12px;
+  margin-bottom: 4px;
+}
+
+.scheduler-log-time {
+  color: var(--text-muted);
+}
+
+.scheduler-log-type {
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.scheduler-log-reply .scheduler-log-type {
+  color: var(--success);
+}
+
+.scheduler-log-forum {
+  color: var(--text);
+}
+
+.scheduler-log-title,
+.scheduler-log-topic {
+  color: var(--text-muted);
+}
+
+.scheduler-log-author {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.scheduler-log-content {
+  font-size: 12px;
+  color: var(--text);
+  line-height: 1.4;
+  white-space: pre-wrap;
+  word-break: break-word;
+}

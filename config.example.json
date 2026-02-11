@@ -1,0 +1,8 @@
+{
+  "base_url": "https://your-forum.com",
+  "username": "管理员用户名",
+  "app_password": "应用程序密码",
+  "openai_api_key": "sk-xxx",
+  "openai_base_url": "https://api.deepseek.com",
+  "ai_model": "deepseek-chat"
+}
