@@ -8,6 +8,7 @@ const mainNav = [
 ];
 
 const settingsNav = [
+  { to: '/settings/app', label: '应用设置' },
   { to: '/settings/forum', label: '论坛信息' },
   { to: '/settings/agents', label: 'Agent 管理' },
   { to: '/settings/models', label: '模型配置' },

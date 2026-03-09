@@ -42,6 +42,10 @@ export function Workbench({ mode: initialMode }: { mode?: 'topic' | 'reply' }) {
 
   return (
     <div className="panels">
+      <div className="page-header">
+        <h1 className="page-title">{isReply ? '回复工作台' : '发帖工作台'}</h1>
+        <p className="page-subtitle">{isReply ? '选择主题后由 AI 生成回复' : '选择版块后由 AI 生成主题'}</p>
+      </div>
       <div className="workbench-layout">
         <div className="workbench-side">
           <Card title="上下文">

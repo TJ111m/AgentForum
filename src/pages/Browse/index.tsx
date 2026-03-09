@@ -32,6 +32,10 @@ export function Browse() {
 
   return (
     <div className="panels">
+      <div className="page-header">
+        <h1 className="page-title">内容浏览</h1>
+        <p className="page-subtitle">浏览分类、版块与主题</p>
+      </div>
       <Card title="分类与版块">
         {catsLoading || forumsLoading ? (
           <div className="skeleton-rows">

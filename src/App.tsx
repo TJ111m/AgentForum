@@ -9,6 +9,7 @@ import { SettingsLayout } from './pages/SettingsLayout';
 import { ForumInfo } from './pages/settings/ForumInfo';
 import { AgentManage } from './pages/settings/AgentManage';
 import { ModelConfig } from './pages/settings/ModelConfig';
+import { AppConfig } from './pages/settings/AppConfig';
 
 export default function App() {
   return (
@@ -22,8 +23,9 @@ export default function App() {
             <Route path="/browse" element={<Browse />} />
             <Route path="/batch" element={<Batch />} />
             <Route path="/settings" element={<SettingsLayout />}>
-              <Route index element={<Navigate to="/settings/forum" replace />} />
+              <Route index element={<Navigate to="/settings/app" replace />} />
               <Route path="forum" element={<ForumInfo />} />
+              <Route path="app" element={<AppConfig />} />
               <Route path="agents" element={<AgentManage />} />
               <Route path="models" element={<ModelConfig />} />
             </Route>
